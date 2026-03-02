@@ -1,0 +1,384 @@
+/* ============================================================
+   ARCHIVO CSS PRINCIPAL — E-Books SPA
+   Utiliza las características de Tailwind CSS v4 (@theme)
+   ============================================================ */
+
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   1. @THEME: Definición del sistema de diseño con variables CSS
+      Colores, tipografía y espaciados personalizados del proyecto
+   ------------------------------------------------------------------ */
+@theme {
+  /* Paleta de colores corporativos */
+  --color-primario_vc: #0b132b;
+  --color-secundario_vc: #1c2541;
+  --color-acento1_vc: #3a506b;
+  --color-acento2_vc: #5bc0be;
+  --color-cta_vc: #6fffe9;
+
+  /* Colores auxiliares derivados */
+  --color-texto-claro_vc: #e8f4f8;
+  --color-texto-muted_vc: #94a3b8;
+  --color-borde_vc: rgba(91, 192, 190, 0.2);
+  --color-tarjeta_vc: rgba(28, 37, 65, 0.85);
+  --color-overlay_vc: rgba(11, 19, 43, 0.92);
+
+  /* Tipografía */
+  --font-sans: "IBM Plex Sans", sans-serif;
+  --font-serif: "IBM Plex Serif", serif;
+
+  /* Radio de bordes */
+  --radius-tarjeta_vc: 0.75rem;
+  --radius-boton_vc: 0.375rem;
+
+  /* Sombras personalizadas */
+  --shadow-acento_vc: 0 0 30px rgba(111, 255, 233, 0.15);
+  --shadow-tarjeta_vc: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ------------------------------------------------------------------
+   2. RESET Y ESTILOS GLOBALES
+   ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-primario_vc);
+  color: var(--color-texto-claro_vc);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ------------------------------------------------------------------
+   3. COMPONENTES BASE PERSONALIZADOS
+   ------------------------------------------------------------------ */
+
+/* Fondo con textura de ruido sutil para profundidad */
+.fondo-textura_vc {
+  background-image:
+    radial-gradient(
+      ellipse at 20% 50%,
+      rgba(91, 192, 190, 0.08) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 80% 20%,
+      rgba(58, 80, 107, 0.15) 0%,
+      transparent 50%
+    );
+}
+
+/* Línea divisora con gradiente */
+.divisor-gradiente_vc {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-acento2_vc) 40%,
+    var(--color-cta_vc) 60%,
+    transparent 100%
+  );
+  opacity: 0.4;
+}
+
+/* Botón CTA principal */
+.boton-cta_vc {
+  background: var(--color-cta_vc);
+  color: var(--color-primario_vc);
+  font-weight: 700;
+  font-family: var(--font-sans);
+  padding: 0.875rem 2rem;
+  border-radius: var(--radius-boton_vc);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.025em;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 0 20px rgba(111, 255, 233, 0.25);
+}
+
+.boton-cta_vc:hover {
+  background: #4fffda;
+  transform: translateY(-2px);
+  box-shadow: 0 0 35px rgba(111, 255, 233, 0.45);
+}
+
+.boton-cta_vc:active {
+  transform: translateY(0);
+}
+
+/* Botón secundario (outline) */
+.boton-secundario_vc {
+  background: transparent;
+  color: var(--color-cta_vc);
+  font-weight: 600;
+  font-family: var(--font-sans);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-boton_vc);
+  border: 1.5px solid var(--color-acento2_vc);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.boton-secundario_vc:hover {
+  background: rgba(91, 192, 190, 0.1);
+  border-color: var(--color-cta_vc);
+}
+
+/* Botón de peligro (eliminar) */
+.boton-peligro_vc {
+  background: transparent;
+  color: #f87171;
+  border: 1.5px solid rgba(248, 113, 113, 0.4);
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-boton_vc);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.boton-peligro_vc:hover {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: #f87171;
+}
+
+/* Tarjeta base */
+.tarjeta_vc {
+  background: var(--color-tarjeta_vc);
+  border: 1px solid var(--color-borde_vc);
+  border-radius: var(--radius-tarjeta_vc);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-tarjeta_vc);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tarjeta_vc:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    var(--shadow-tarjeta_vc),
+    0 0 25px rgba(91, 192, 190, 0.1);
+}
+
+/* Input de búsqueda */
+.input-busqueda_vc {
+  background: rgba(28, 37, 65, 0.8);
+  border: 1.5px solid var(--color-borde_vc);
+  border-radius: var(--radius-boton_vc);
+  color: var(--color-texto-claro_vc);
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  width: 100%;
+  transition: all 0.3s ease;
+  outline: none;
+  backdrop-filter: blur(8px);
+}
+
+.input-busqueda_vc::placeholder {
+  color: var(--color-texto-muted_vc);
+}
+
+.input-busqueda_vc:focus {
+  border-color: var(--color-acento2_vc);
+  box-shadow: 0 0 0 3px rgba(91, 192, 190, 0.15);
+}
+
+/* Badge/etiqueta */
+.etiqueta_vc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: rgba(91, 192, 190, 0.12);
+  color: var(--color-acento2_vc);
+  border: 1px solid rgba(91, 192, 190, 0.3);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Número de badge para carrito/favoritos */
+.contador-badge_vc {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--color-cta_vc);
+  color: var(--color-primario_vc);
+  border-radius: 9999px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Modal overlay */
+.overlay-modal_vc {
+  position: fixed;
+  inset: 0;
+  background: var(--color-overlay_vc);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* Contenido del modal */
+.contenido-modal_vc {
+  background: var(--color-secundario_vc);
+  border: 1px solid var(--color-borde_vc);
+  border-radius: var(--radius-tarjeta_vc);
+  padding: 2rem;
+  width: 100%;
+  max-width: 520px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-tarjeta_vc), var(--shadow-acento_vc);
+}
+
+/* Animaciones de entrada */
+@keyframes fadeInUp_vc {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn_vc {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulso_vc {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes girando_vc {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animar-entrada_vc {
+  animation: fadeInUp_vc 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.animar-fade_vc {
+  animation: fadeIn_vc 0.4s ease both;
+}
+
+.pulsando_vc {
+  animation: pulso_vc 2s ease-in-out infinite;
+}
+
+.girando_vc {
+  animation: girando_vc 1s linear infinite;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-primario_vc);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-acento1_vc);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-acento2_vc);
+}
+
+/* Selección de texto */
+::selection {
+  background: rgba(111, 255, 233, 0.2);
+  color: var(--color-cta_vc);
+}
+
+/* Responsive utilities adicionales */
+.grid-beneficios_vc {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.grid-libros_vc {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Texto con gradiente */
+.texto-gradiente_vc {
+  background: linear-gradient(
+    135deg,
+    var(--color-acento2_vc) 0%,
+    var(--color-cta_vc) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Separador decorativo */
+.separador-decorativo_vc::before {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--color-acento2_vc),
+    var(--color-cta_vc)
+  );
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+}
