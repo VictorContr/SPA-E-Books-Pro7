@@ -36,7 +36,7 @@
 **E-Books** es una plataforma de e-commerce orientada a la venta de literatura académica: libros de metodología, revistas de investigación indexadas y textos de posgrado. El SPA consta de dos secciones principales:
 
 1. **Landing Page** — Página de presentación optimizada para conversión, con testimonios dinámicos consumidos desde una API externa, sección de beneficios, FAQ interactivo y llamadas a la acción.
-2. **Tienda / Buscador** — Motor de búsqueda en tiempo real que consume la Google Books API para simular un inventario real. Permite buscar material académico, gestionar favoritos y un carrito de compras con persistencia.
+2. **Tienda / Buscador** — Motor de búsqueda en tiempo real que consulta principalmente la API de **Open Library** (con Google Books como respaldo) para simular un inventario real. Permite buscar material académico, gestionar favoritos y un carrito de compras con persistencia.
 
 ---
 
@@ -44,78 +44,83 @@
 
 ### Vista 1 · Landing Page (`/`)
 
-| Sección | Descripción |
-|---|---|
-| **Hero** | Título dominante con gradiente, subtítulo académico y dos CTAs principales |
-| **Puntos de dolor** | Bloque de contexto atacando fricciones reales del investigador |
-| **Beneficios** | Grid de 6 tarjetas con ventajas de la plataforma |
-| **Estadísticas** | 4 métricas clave + mockup visual de la UI de la tienda |
-| **Testimonios** | Carrusel dinámico; pseudónimos generados desde `jsonplaceholder` |
-| **FAQ** | Acordeón implementado con `Disclosure` de Headless UI |
-| **Footer** | CTA final, columnas de navegación y enlaces legales ficticios |
+| Sección             | Descripción                                                                |
+| ------------------- | -------------------------------------------------------------------------- |
+| **Hero**            | Título dominante con gradiente, subtítulo académico y dos CTAs principales |
+| **Puntos de dolor** | Bloque de contexto atacando fricciones reales del investigador             |
+| **Beneficios**      | Grid de 6 tarjetas con ventajas de la plataforma                           |
+| **Estadísticas**    | 4 métricas clave + mockup visual de la UI de la tienda                     |
+| **Testimonios**     | Carrusel dinámico; pseudónimos generados desde `jsonplaceholder`           |
+| **FAQ**             | Acordeón implementado con `Disclosure` de Headless UI                      |
+| **Footer**          | CTA final, columnas de navegación y enlaces legales ficticios              |
 
 ### Vista 2 · Tienda (`/tienda`)
 
-| Elemento | Descripción |
-|---|---|
-| **NavBar** | Sticky, con botones de Favoritos y Carrito con contadores en tiempo real |
-| **Buscador** | Input con debounce de 600 ms + botón de búsqueda inmediata |
-| **Filtros rápidos** | Pills de categoría (Metodología, Tecnología, Filosofía, etc.) |
-| **Grid de libros** | Auto-fill responsive; portada, autor, precio y acciones en cada tarjeta |
-| **Modal de detalle** | Descripción completa, metadatos, precio y botones de acción |
-| **Modal de carrito** | Ítems, controles `+` / `−`, total calculado y botón de checkout |
-| **Panel de favoritos** | Drawer lateral con lista de deseos y opción de mover al carrito |
+| Elemento               | Descripción                                                              |
+| ---------------------- | ------------------------------------------------------------------------ |
+| **NavBar**             | Sticky, con botones de Favoritos y Carrito con contadores en tiempo real |
+| **Buscador**           | Input con debounce de 600 ms + botón de búsqueda inmediata               |
+| **Filtros rápidos**    | Pills de categoría (Metodología, Tecnología, Filosofía, etc.)            |
+| **Grid de libros**     | Auto-fill responsive; portada, autor, precio y acciones en cada tarjeta  |
+| **Modal de detalle**   | Descripción completa, metadatos, precio y botones de acción              |
+| **Modal de carrito**   | Ítems, controles `+` / `−`, total calculado y botón de checkout          |
+| **Panel de favoritos** | Drawer lateral con lista de deseos y opción de mover al carrito          |
 
 ---
 
 ## Stack tecnológico
 
-| Herramienta | Versión | Rol |
-|---|---|---|
-| [Vue 3](https://vuejs.org/) | `^3.5` | Framework principal (Composition API + `<script setup>`) |
-| [Vite](https://vite.dev/) | `^6.0` | Bundler y servidor de desarrollo |
-| [Tailwind CSS](https://tailwindcss.com/) | `^4.0` | Estilos utilitarios; configurado vía `@theme` |
-| [Pinia](https://pinia.vuejs.org/) | `^2.3` | Gestión de estado global |
-| [Vue Router](https://router.vuejs.org/) | `^4.5` | Enrutamiento SPA |
-| [Headless UI](https://headlessui.com/v1/vue) | `^1.7` | Componentes UI accesibles (Dialog, Disclosure) |
-| [Axios](https://axios-http.com/) | `^1.7` | Cliente HTTP para consumo de APIs |
-| [IBM Plex Sans / Serif](https://fonts.google.com/specimen/IBM+Plex+Sans) | — | Tipografía principal (Google Fonts) |
+| Herramienta                                                  | Versión       | Rol                                                      |
+| ------------------------------------------------------------ | ------------- | -------------------------------------------------------- |
+| [Vue 3](https://vuejs.org/)                                  | `^3.5.29`     | Framework principal (Composition API + `<script setup>`) |
+| [Vite](https://vite.dev/)                                    | `^7.3.1`      | Bundler y servidor de desarrollo                         |
+| [@tailwindcss/vite (plugin)](https://github.com/vitejs/vite) | `^4.2.1`      | Plugin de Tailwind para Vite (integración de estilos)    |
+| [Pinia](https://pinia.vuejs.org/)                            | `^3.0.4`      | Gestión de estado global                                 |
+| [Vue Router](https://router.vuejs.org/)                      | `^5.0.3`      | Enrutamiento SPA                                         |
+| [Headless UI](https://headlessui.com/v1/vue)                 | `^1.7.23`     | Componentes UI accesibles (Dialog, Disclosure)           |
+| [Axios](https://axios-http.com/)                             | `^1.13.6`     | Cliente HTTP para consumo de APIs                        |
+| [Vitest](https://vitest.dev/)                                | (test runner) | Pruebas unitarias/configuración                          |
+
+> Para detalles completos, ver `package.json`.
 
 ---
 
 ## Estructura del proyecto
 
 ```
-ebooks-spa/
-│
-├── index.html                      # Entrada HTML; importa IBM Plex Sans/Serif
-├── package.json                    # Dependencias y scripts
-├── vite.config.js                  # Plugin @tailwindcss/vite (v4 nativo, sin config.js)
-│
+spa-victor-pro7/
+├── .env
+├── index.html
+├── package.json
+├── vite.config.js
+├── vitest.config.js
+├── public/
 └── src/
-    ├── main.js                     # Bootstrap: Vue + Pinia + Router → #app
-    ├── App.vue                     # Shell raíz con transición out-in entre rutas
-    │
+    ├── main.js
+    ├── App.vue
     ├── assets/
-    │   └── main.css                # @theme Tailwind v4 + clases utilitarias custom
-    │
-    ├── router/
-    │   └── index.js                # 2 rutas, lazy loading, guard de título de pestaña
-    │
-    ├── stores/
-    │   ├── libros.js               # Google Books API + normalizador de volúmenes
-    │   ├── carrito.js              # CRUD de ítems, cantidades y total; persist localStorage
-    │   └── favoritos.js            # Lista de deseos; persist localStorage
-    │
+    │   └── main.css
     ├── components/
-    │   ├── LibroCard_vc.vue        # Tarjeta de libro: portada, precio, carrito, favorito
-    │   ├── NavBar_vc.vue           # Barra sticky con contadores reactivos
-    │   ├── ModalCarrito_vc.vue     # Dialog Headless UI: gestión completa del carrito
-    │   └── PanelFavoritos_vc.vue   # Drawer lateral: lista de deseos
-    │
+    │   ├── NavBar.vue
+    │   ├── LibroCard.vue
+    │   ├── ModalCarrito.vue
+    │   └── PanelFavoritos.vue
+    ├── lib/
+    │   ├── axiosGoogle.js
+    │   ├── axiosOpenLibrary.js
+    │   └── axiosTestimonios.js
+    ├── router/
+    │   └── index.js
+    ├── services/
+    │   ├── LibrosService.js
+    │   └── TestimoniosService.js
+    ├── stores/
+    │   ├── libros.js
+    │   ├── carrito.js
+    │   └── favoritos.js
     └── views/
-        ├── LandingView.vue         # Landing Page de 6 secciones + footer
-        └── TiendaView.vue          # Tienda: buscador, grid, modal de detalle
+        ├── LandingView.vue
+        └── TiendaView.vue
 ```
 
 ---
@@ -165,11 +170,11 @@ Tailwind CSS v4 elimina el archivo `tailwind.config.js` y traslada la configurac
 @import "tailwindcss";
 
 @theme {
-  --color-primario_vc:    #0b132b;
-  --color-secundario_vc:  #1c2541;
-  --color-acento1_vc:     #3a506b;
-  --color-acento2_vc:     #5bc0be;
-  --color-cta_vc:         #6fffe9;
+  --color-primario_vc: #0b132b;
+  --color-secundario_vc: #1c2541;
+  --color-acento1_vc: #3a506b;
+  --color-acento2_vc: #5bc0be;
+  --color-cta_vc: #6fffe9;
 
   --font-sans: "IBM Plex Sans", sans-serif;
   --font-serif: "IBM Plex Serif", serif;
@@ -195,6 +200,7 @@ Acciones:    buscarLibros_vc(), cargarCatalogoInicial_vc(), limpiarResultados_vc
 ```
 
 La función `normalizarLibro_vc()` extrae y estandariza cada volumen de la API:
+
 - **Portada**: `imageLinks.thumbnail` → `imageLinks.smallThumbnail` → placeholder generado.
 - **Precio**: `saleInfo.listPrice` → `saleInfo.retailPrice` → precio pseudo-aleatorio por semilla del ID.
 - **Campos faltantes**: valores de respaldo para editorial, páginas, calificación, etc.
@@ -233,6 +239,7 @@ La acción `alternarFavorito_vc()` actúa como toggle: agrega si no existe, elim
 #### `LibroCard_vc.vue`
 
 Tarjeta de libro con aspect ratio `3:4` para la portada. Incluye:
+
 - Overlay con botón "Ver Detalle" al hacer hover (CSS `group-hover`).
 - Botón de favorito flotante (top-right) con estado visual reactivo.
 - Etiqueta de categoría (top-left).
@@ -264,16 +271,21 @@ Barra `sticky top-0` con `backdrop-filter: blur`. Los contadores de carrito y fa
 
 ```js
 // Se consume jsonplaceholder/todos con Axios al montar el componente
-const respuesta_vc = await axios.get('https://jsonplaceholder.typicode.com/todos', {
-  params: { _limit: 10 }
-})
+const respuesta_vc = await axios.get(
+  "https://jsonplaceholder.typicode.com/todos",
+  {
+    params: { _limit: 10 },
+  },
+);
 
 // Cada todo.title se capitaliza y recorta a 2 palabras para formar un pseudónimo
 pseudonimos_vc.value = respuesta_vc.data.map((todo_vc) => {
-  const palabras_vc = todo_vc.title.split(' ').slice(0, 2)
-    .map((p_vc) => p_vc.charAt(0).toUpperCase() + p_vc.slice(1))
-  return `Dr. ${palabras_vc.join(' ')}`
-})
+  const palabras_vc = todo_vc.title
+    .split(" ")
+    .slice(0, 2)
+    .map((p_vc) => p_vc.charAt(0).toUpperCase() + p_vc.slice(1));
+  return `Dr. ${palabras_vc.join(" ")}`;
+});
 ```
 
 Los pseudónimos se fusionan con el arreglo local `opiniones_vc` que contiene los textos reales de reseñas. El carrusel rota automáticamente cada 6 segundos con `setInterval`.
@@ -293,12 +305,12 @@ Los pseudónimos se fusionan con el arreglo local `opiniones_vc` que contiene lo
 
 ```js
 function manejarInputBusqueda_vc() {
-  clearTimeout(temporizadorBusqueda_vc)
+  clearTimeout(temporizadorBusqueda_vc);
   temporizadorBusqueda_vc = setTimeout(() => {
     if (campoBusqueda_vc.value.trim().length >= 2) {
-      librosStore_vc.buscarLibros_vc(campoBusqueda_vc.value.trim())
+      librosStore_vc.buscarLibros_vc(campoBusqueda_vc.value.trim());
     }
-  }, 600)
+  }, 600);
 }
 ```
 
@@ -310,10 +322,18 @@ Evita saturar la API mientras el usuario escribe. La búsqueda inmediata se acti
 
 ```js
 const rutas_vc = [
-  { path: '/',        name: 'landing_vc', component: () => import('../views/LandingView.vue') },
-  { path: '/tienda',  name: 'tienda_vc',  component: () => import('../views/TiendaView.vue')  },
-  { path: '/:pathMatch(.*)*', redirect: '/' }
-]
+  {
+    path: "/",
+    name: "landing_vc",
+    component: () => import("../views/LandingView.vue"),
+  },
+  {
+    path: "/tienda",
+    name: "tienda_vc",
+    component: () => import("../views/TiendaView.vue"),
+  },
+  { path: "/:pathMatch(.*)*", redirect: "/" },
+];
 ```
 
 - **Lazy loading** en ambas vistas para optimizar el bundle inicial.
@@ -326,17 +346,17 @@ const rutas_vc = [
 
 **Regla absoluta:** absolutamente todos los identificadores definidos en el proyecto deben terminar con el sufijo `_vc`. Sin excepciones.
 
-| Tipo | Ejemplo |
-|---|---|
-| Constante / variable | `const carrito_vc = ref([])` |
-| Función | `function buscarLibros_vc() {}` |
-| Prop | `defineProps({ libro_vc: Object })` |
-| Emit | `defineEmits(['ver-detalle_vc'])` |
-| Parámetro | `function normalizarLibro_vc(volumen_vc) {}` |
-| Variable de bucle | `v-for="(item_vc, indice_vc) in lista_vc"` |
-| Clase CSS custom | `.boton-cta_vc`, `.tarjeta_vc`, `.grid-libros_vc` |
-| Variable CSS | `--color-primario_vc`, `--font-sans_vc` |
-| Slot | `<template #titulo_vc>` |
+| Tipo                 | Ejemplo                                           |
+| -------------------- | ------------------------------------------------- |
+| Constante / variable | `const carrito_vc = ref([])`                      |
+| Función              | `function buscarLibros_vc() {}`                   |
+| Prop                 | `defineProps({ libro_vc: Object })`               |
+| Emit                 | `defineEmits(['ver-detalle_vc'])`                 |
+| Parámetro            | `function normalizarLibro_vc(volumen_vc) {}`      |
+| Variable de bucle    | `v-for="(item_vc, indice_vc) in lista_vc"`        |
+| Clase CSS custom     | `.boton-cta_vc`, `.tarjeta_vc`, `.grid-libros_vc` |
+| Variable CSS         | `--color-primario_vc`, `--font-sans_vc`           |
+| Slot                 | `<template #titulo_vc>`                           |
 
 Los identificadores propios del framework (Vue, Pinia, Headless UI, etc.) conservan su nomenclatura original.
 
@@ -344,19 +364,27 @@ Los identificadores propios del framework (Vue, Pinia, Headless UI, etc.) conser
 
 ## APIs consumidas
 
-### Google Books API
+### Open Library API
+
+**Endpoint base:** `https://openlibrary.org`
+
+Es la fuente primaria del catálogo. Se realizan búsquedas usando las rutas `/search.json` y se construyen portadas públicas con `https://covers.openlibrary.org` (ambas URIs están expuestas como variables de entorno). No requiere API key y ofrece amplio inventario de libros en múltiples idiomas.
+
+### Google Books API (fallback)
 
 **Endpoint:** `https://www.googleapis.com/books/v1/volumes`
 
+Se utiliza como respaldo cuando Open Library no devuelve resultados adecuados o para enriquecer datos faltantes.
+
 **Parámetros utilizados:**
 
-| Parámetro | Valor | Descripción |
-|---|---|---|
-| `q` | término del usuario | Consulta de búsqueda |
-| `printType` | `all` | Incluye libros y revistas |
-| `maxResults` | `20–24` | Cantidad de resultados |
-| `langRestrict` | `es` | Prioriza resultados en español |
-| `orderBy` | `relevance` | Orden por relevancia |
+| Parámetro      | Valor               | Descripción                    |
+| -------------- | ------------------- | ------------------------------ |
+| `q`            | término del usuario | Consulta de búsqueda           |
+| `printType`    | `all`               | Incluye libros y revistas      |
+| `maxResults`   | `20–24`             | Cantidad de resultados         |
+| `langRestrict` | `es`                | Prioriza resultados en español |
+| `orderBy`      | `relevance`         | Orden por relevancia           |
 
 No requiere API Key para uso básico (sujeto a rate limits de Google).
 
@@ -370,13 +398,13 @@ Usado exclusivamente en la Landing Page para generar pseudónimos académicos di
 
 ## Paleta de colores
 
-| Variable | Hex | Uso |
-|---|---|---|
-| `--color-primario_vc` | `#0b132b` | Fondo principal de la app |
-| `--color-secundario_vc` | `#1c2541` | Fondos de tarjetas, modales, navbar |
-| `--color-acento1_vc` | `#3a506b` | Bordes activos, fondos hover |
-| `--color-acento2_vc` | `#5bc0be` | Etiquetas, calificaciones, gradientes |
-| `--color-cta_vc` | `#6fffe9` | Precio, botones CTA, texto destacado |
+| Variable                | Hex       | Uso                                   |
+| ----------------------- | --------- | ------------------------------------- |
+| `--color-primario_vc`   | `#0b132b` | Fondo principal de la app             |
+| `--color-secundario_vc` | `#1c2541` | Fondos de tarjetas, modales, navbar   |
+| `--color-acento1_vc`    | `#3a506b` | Bordes activos, fondos hover          |
+| `--color-acento2_vc`    | `#5bc0be` | Etiquetas, calificaciones, gradientes |
+| `--color-cta_vc`        | `#6fffe9` | Precio, botones CTA, texto destacado  |
 
 ---
 
@@ -384,9 +412,9 @@ Usado exclusivamente en la Landing Page para generar pseudónimos académicos di
 
 Tanto el carrito como los favoritos se persisten automáticamente en `localStorage` mediante watchers profundos de Pinia.
 
-| Store | Clave en localStorage |
-|---|---|
-| Carrito | `ebooks_carrito_vc` |
+| Store     | Clave en localStorage |
+| --------- | --------------------- |
+| Carrito   | `ebooks_carrito_vc`   |
 | Favoritos | `ebooks_favoritos_vc` |
 
 El estado se recupera al inicializar cada store (al cargar la aplicación) mediante la función `cargarDesdeStorage_vc()` que parsea el JSON guardado con manejo de errores.
